@@ -334,6 +334,8 @@
     position: relative;
     overflow: hidden;
     transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
   }
   .project-card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(0,0,0,0.4); border-color: rgba(124,106,245,0.35); }
 
@@ -348,8 +350,16 @@
     font-family: 'Instrument Serif', serif;
     font-size: 1.6rem;
     color: var(--white);
-    margin-bottom: 12px;
+    margin-bottom: 6px;
     letter-spacing: -0.01em;
+  }
+  .project-type {
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
   }
   .project-desc {
     font-size: 0.9rem;
@@ -366,6 +376,33 @@
   }
   .highlight-item::before { content: '→'; color: var(--accent); flex-shrink: 0; margin-top: 1px; }
   .project-stack { display: flex; flex-wrap: wrap; gap: 8px; }
+  .project-links {
+    margin-top: auto;
+    padding-top: 22px;
+    display: flex;
+    gap: 10px;
+  }
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--subtle);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .project-link:hover {
+    color: var(--white);
+    border-color: var(--accent);
+    background: rgba(124,106,245,0.14);
+  }
+  .project-link svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
   .stack-badge {
     background: rgba(124,106,245,0.1);
     border: 1px solid rgba(124,106,245,0.2);
@@ -584,7 +621,7 @@
         <div class="stat-label">CPI Score</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num">2<span>+</span></div>
+        <div class="stat-num">5</div>
         <div class="stat-label">Projects Built</div>
       </div>
       <div class="stat-item">
@@ -712,24 +749,32 @@
 
     <!-- Project 1 -->
     <div class="project-card fade-up">
-      <div class="project-accent" style="background: #7c6af5;"></div>
+      <div class="project-accent" style="background: #22d3ee;"></div>
       <div class="project-num">// PROJECT_01</div>
-      <div class="project-title">Breakfast4U</div>
+      <div class="project-title">MediSync</div>
+      <div class="project-type">Full-Stack Project</div>
       <div class="project-desc">
-        A full-stack web platform bridging customers with local snack centers — real-time menus, secure auth, and a responsive UI that puts food culture first.
+        A full-stack pharmacy operations and intelligent inventory platform with batch-level medicine tracking and a FEFO (First Expiry, First Out) engine that automatically deducts earliest-expiring stock to prevent medication wastage.
       </div>
       <div class="project-highlights">
-        <div class="highlight-item">Full-stack React + Node.js with Express REST API</div>
-        <div class="highlight-item">MongoDB for real-time menu & order data management</div>
-        <div class="highlight-item">Secure JWT authentication system built from scratch</div>
-        <div class="highlight-item">Responsive UI supporting local snack entrepreneurs</div>
+        <div class="highlight-item">POS billing, purchase order lifecycle (Draft, Ordered, Received), and hospital prescription dispensing</div>
+        <div class="highlight-item">5-tier expiry radar with adaptive Retail, Hospital, and Hybrid pharmacy modes</div>
+        <div class="highlight-item">JWT and bcryptjs security with role-based access (Administrator, Pharmacist, Cashier) and audit logs</div>
+        <div class="highlight-item">Restocking recommendations calculated from real sales velocity</div>
       </div>
       <div class="project-stack">
-        <span class="stack-badge">MongoDB</span>
-        <span class="stack-badge">Express.js</span>
-        <span class="stack-badge">React</span>
+        <span class="stack-badge">React.js</span>
+        <span class="stack-badge">Vite</span>
+        <span class="stack-badge">Tailwind CSS</span>
         <span class="stack-badge">Node.js</span>
-        <span class="stack-badge">JWT Auth</span>
+        <span class="stack-badge">Express.js</span>
+        <span class="stack-badge">MongoDB</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Pranali-20/MediSync" target="_blank" rel="noopener noreferrer" class="project-link">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          View on GitHub ↗
+        </a>
       </div>
     </div>
 
@@ -738,28 +783,86 @@
       <div class="project-accent" style="background: #f472b6;"></div>
       <div class="project-num">// PROJECT_02</div>
       <div class="project-title">Bus Management System</div>
+      <div class="project-type">Academic Project</div>
       <div class="project-desc">
-        A GUI-based desktop application for complete fleet and passenger management — built with Java Swing and a live MySQL backend.
+        A GUI-based desktop system implementing complete CRUD operations for managing over 500+ daily entries across Bus, Driver, Conductor, Passenger, and Ticket records.
       </div>
       <div class="project-highlights">
-        <div class="highlight-item">Full CRUD for buses, drivers, conductors, passengers, tickets</div>
-        <div class="highlight-item">MySQL integration via JDBC for real-time data handling</div>
-        <div class="highlight-item">Dynamic table rendering with live search functionality</div>
-        <div class="highlight-item">Intuitive Swing GUI for non-technical operators</div>
+        <div class="highlight-item">Relational MySQL database via JDBC, reducing query latency by 25% with dynamic table indexing and robust connection management</div>
+        <div class="highlight-item">Full-text search parameters and dynamic filtering streamlined operator UI workflows</div>
+        <div class="highlight-item">Decreased ticket issuance steps by 30% for operators</div>
       </div>
       <div class="project-stack">
         <span class="stack-badge">Java</span>
         <span class="stack-badge">MySQL</span>
         <span class="stack-badge">Swing</span>
         <span class="stack-badge">JDBC</span>
-        <span class="stack-badge">CRUD</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Pranali-20/Bus-Management-System" target="_blank" rel="noopener noreferrer" class="project-link">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          View on GitHub ↗
+        </a>
       </div>
     </div>
 
     <!-- Project 3 -->
     <div class="project-card fade-up fade-up-delay-2">
-      <div class="project-accent" style="background: #10b981;"></div>
+      <div class="project-accent" style="background: #7c6af5;"></div>
       <div class="project-num">// PROJECT_03</div>
+      <div class="project-title">Breakfast4U</div>
+      <div class="project-type">Full-Stack Project</div>
+      <div class="project-desc">
+        A full-stack web application connecting over 20+ local snack centers with customers, increasing visibility and traffic for local vendors by 40%.
+      </div>
+      <div class="project-highlights">
+        <div class="highlight-item">Responsive React frontend UI and robust Node.js/Express backend</div>
+        <div class="highlight-item">Drove a 15% increase in cross-device session retention</div>
+        <div class="highlight-item">JWT-based secure authentication with optimized MongoDB queries for real-time menu and item status updates</div>
+      </div>
+      <div class="project-stack">
+        <span class="stack-badge">MongoDB</span>
+        <span class="stack-badge">Express.js</span>
+        <span class="stack-badge">React</span>
+        <span class="stack-badge">Node.js</span>
+        <span class="stack-badge">JWT Auth</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Pranali-20/BreakFast4U_MERN_website" target="_blank" rel="noopener noreferrer" class="project-link">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          View on GitHub ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="project-card fade-up fade-up-delay-3">
+      <div class="project-accent" style="background: #f59e0b;"></div>
+      <div class="project-num">// PROJECT_04</div>
+      <div class="project-title">AgriIntel</div>
+      <div class="project-type">Capstone Project</div>
+      <div class="project-desc">
+        A precision-agriculture decision-support system for Maharashtra farmers with a FastAPI backend and a trilingual (English, Marathi, Hindi) Flutter app.
+      </div>
+      <div class="project-highlights">
+        <div class="highlight-item">AHP-based pesticide recommendation engine (Consistency Ratio &lt; 0.10) and weather-based spray gatekeeper</div>
+        <div class="highlight-item">AI crop-disease diagnosis module using MobileNetV2/ResNet-18</div>
+        <div class="highlight-item">OCR pesticide-bottle scanning</div>
+      </div>
+      <div class="project-stack">
+        <span class="stack-badge">Python</span>
+        <span class="stack-badge">FastAPI</span>
+        <span class="stack-badge">Flutter</span>
+        <span class="stack-badge">Docker</span>
+        <span class="stack-badge">MobileNetV2</span>
+        <span class="stack-badge">ResNet-18</span>
+      </div>
+    </div>
+
+    <!-- Project 5 -->
+    <div class="project-card fade-up">
+      <div class="project-accent" style="background: #10b981;"></div>
+      <div class="project-num">// PROJECT_05</div>
       <div class="project-title">Finance Manager App</div>
 
       <div class="project-desc">
@@ -800,7 +903,7 @@
           <div class="tl-date">2023 — 2027</div>
           <div class="tl-title">B.Tech in Computer Science Engineering</div>
           <div class="tl-sub">Rajarambapu Institute of Technology, Sangli</div>
-          <div class="tl-desc">CPI: 8.21 · Specialising in full-stack development, databases, and machine learning.</div>
+          <div class="tl-desc">CPI: 8.26 · Specialising in full-stack development, databases, and machine learning.</div>
         </div>
       </div>
 
@@ -901,7 +1004,7 @@
       <div class="ach-icon">🏆</div>
       <div>
         <div class="ach-title">NEC Challenge — 7th Rank</div>
-        <div class="ach-detail">Placed 7th in the NEC Challenge organized by E-Cell IIT Bombay — 2025</div>
+        <div class="ach-detail">Placed 7th in the NEC Challenge organized by E-Cell IIT Bombay — 2024</div>
       </div>
     </div>
 
