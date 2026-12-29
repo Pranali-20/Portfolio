@@ -10,7 +10,11 @@ Personal portfolio website of Pranali Prasad Jagtap — Computer Science Enginee
 - **AgriIntel** — Precision-agriculture decision-support system with FastAPI, Flutter, and Docker
 - **Finance Manager App** — Android finance manager with Firebase sync and AI-powered budgeting insights
 
+## Live Site
+
+https://pranali-20.github.io/Portfolio/
+
 ## Run Locally
 
-Open `pranali_portfolio.html` in a web browser. This is a standalone HTML page and does not require a build step or server.
+Open `index.html` in a web browser. This is a standalone HTML page and does not require a build step or server.
 
